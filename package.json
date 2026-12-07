@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "web": "vite --config web/vite.config.ts",
-    "web:construir": "tsc -p web && vite build --config web/vite.config.ts"
+    "web:construir": "tsc -p web && vite build --config web/vite.config.ts",
+    "web:pruebas": "node --import ./web/pruebas/anfitrion.ts --test --experimental-strip-types web/pruebas/*.test.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.13.0",

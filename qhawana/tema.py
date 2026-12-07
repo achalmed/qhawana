@@ -1,5 +1,6 @@
-"""qhawana/tema.py — el tema del Observatorio de datos (proyecto Qhawana Q1; fase 10.2b, 2026-10-20): de unas paletas a las secciones que
-datafw pone en su página (`tools/plataforma.py --tema`). Nació en Qillqa (`scripts/observatorio.py`), que ahora solo le
+"""qhawana/tema.py — el tema de la página CLÁSICA del Observatorio (proyecto Qhawana Q1; fase 10.2b, 2026-10-20): de unas paletas a las
+secciones que datafw pone en su página (`tools/plataforma.py --tema`). Desde el 2026-10-27 la pantalla del Observatorio la
+dibuja la web con el tema del anfitrión; esto queda para `python -m qhawana.generar --pagina`. Nació en Qillqa (`scripts/observatorio.py`), que ahora solo le
 pasa su paleta como anfitrión: el Observatorio no lee nada de Qillqa.
 
 - `tema(clara, oscura, letra, …)`: el tema desde dos paletas con los roles de la web (fondo, superficie, texto, primario…);

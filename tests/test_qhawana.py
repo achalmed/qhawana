@@ -60,3 +60,30 @@ def test_la_api_sirve_su_pagina_en_linea_y_su_estado(tmp_path, monkeypatch):
     r = c.get("/api/observatorio/plataforma.html")
     assert r.status_code == 200 and r.text == "<html>observatorio</html>" and r.headers["content-type"].startswith("text/html")
     assert "attachment" not in r.headers.get("content-disposition", "")
+
+
+def test_la_api_sirve_sus_datos_y_el_comprimido_si_se_acepta(tmp_path, monkeypatch):
+    """Los datos que entrega datafw (rediseño del 2026-10-27): solo nombres conocidos, y el .gz si el navegador lo acepta."""
+    import gzip
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from qhawana import api as observatorio
+    from qhawana import config as qhawana_config
+
+    app = FastAPI()
+    app.include_router(observatorio.router)
+    c = TestClient(app)
+    monkeypatch.setattr(qhawana_config.config, "qhawana_dir", str(tmp_path))
+    (tmp_path / "datos").mkdir()
+    crudo = b'{"generado":"2026-10-27","variables":[]}'
+    (tmp_path / "datos" / "indice.json").write_bytes(crudo)
+    (tmp_path / "datos" / "indice.json.gz").write_bytes(gzip.compress(crudo))
+    r = c.get("/api/observatorio/datos/indice.json", headers={"accept-encoding": "gzip"})
+    assert r.status_code == 200 and r.json()["generado"] == "2026-10-27" and r.headers["content-encoding"] == "gzip"
+    r = c.get("/api/observatorio/datos/indice.json", headers={"accept-encoding": "identity"})
+    assert r.content == crudo and "content-encoding" not in r.headers
+    assert c.get("/api/observatorio/datos/tema-salud.json").status_code == 404
+    assert c.get("/api/observatorio/datos/..%2Festado.json").status_code == 404
+    assert c.get("/api/observatorio/datos/cuentas.json").status_code == 404

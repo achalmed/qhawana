@@ -1,0 +1,14 @@
+[Unit]
+Description=Regenerar los datos del Observatorio (Qhawana) desde los paquetes publicados de datafw
+
+[Service]
+Type=oneshot
+# PATH mínimo, sin anaconda: el intérprete es el del venv del repo, no el del sistema.
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+Environment="DATAFW_DIR=@DATAFW@"
+Environment="QHAWANA_DIR=@RAIZ@"
+WorkingDirectory=@RAIZ@
+# Lee lo PUBLICADO (resultados/estudios/*/publicado/vN) y escribe datos/ y estado.json. No
+# publica ni toca ningún estudio: un paquete publicado es inmutable (datafw, regla del paquete).
+ExecStart=@RAIZ@/.venv/bin/python -m qhawana.generar --aplicar
+Nice=10

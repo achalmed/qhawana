@@ -8,7 +8,7 @@ que lo monte por su manifiesto (como Qillqa).
 **Recorrido interactivo:** <https://achalmed.github.io/qhawana/> (el código del sitio está en [`sitio/`](sitio/)).
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e '.[pruebas,sola]'   # requiere tiqsi
+/usr/bin/python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e '.[pruebas,sola]'   # requiere tiqsi
 .venv/bin/python -m pytest -q tests
 npm install && npm run web:construir
 DATAFW_DIR=/ruta/datafw UNANCHA_DIR=/ruta/kit QHAWANA_DIR=/ruta/qhawana .venv/bin/python -m qhawana.generar --aplicar

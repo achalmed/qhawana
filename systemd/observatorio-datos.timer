@@ -1,0 +1,11 @@
+[Unit]
+Description=Timer: los datos del Observatorio, a diario a las 05:15
+
+[Timer]
+# Después de los timers de la biblioteca (04:30) y antes de la jornada: lo publicado en el día
+# anterior aparece sin que nadie corra nada (Edison, 2026-12-02: «actualizarse cuando se requiera»).
+OnCalendar=*-*-* 05:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -10,7 +10,7 @@ description = "Qhawana: el Observatorio de datos de la plataforma Qillqa (la pá
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.11"
-dependencies = ["tiqsi", "fastapi>=0.110", "pydantic-settings>=2", "PyJWT>=2.8"]
+dependencies = ["tiqsi", "fastapi>=0.110", "pydantic-settings>=2", "PyJWT>=2.8", "Pillow>=10.1"]
 
 [project.optional-dependencies]
 sola = ["uvicorn[standard]>=0.30"]

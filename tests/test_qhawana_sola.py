@@ -27,7 +27,8 @@ def test_solo_no_carga_nada_de_qillqa(tmp_path):
     datos = json.loads(r.stdout.strip().splitlines()[-1])
     assert datos["ajenos"] == []                                    # nada de Qillqa
     assert datos["informe"] == [{"id": "observatorio", "nombre": "Observatorio de datos", "version": "0.1.0"}]
-    assert set(datos["capacidades"]) == {"identidad.v1"}
+    # La del anfitrión de la página sola y, desde el 2026-11-10, la que ofrece el módulo (qhawana/contrato.py).
+    assert set(datos["capacidades"]) == {"identidad.v1", "observatorio.v1"}
 
 
 def test_solo_sin_su_carpeta_o_sin_secreto_no_arranca(tmp_path):
